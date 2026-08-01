@@ -1,0 +1,21 @@
+order_id,customer,country,amount,currency,status
+A-1001,Handelshaus Gruber,AT,1240.00,EUR,paid
+A-1002,Handelshaus Gruber,AT,310.50,EUR,paid
+A-1003,Nordwind Logistik,DE,2100.00,EUR,paid
+A-1004,Nordwind Logistik,DE,890.25,EUR,cancelled
+A-1005,Alpina Zürich,CH,1750.00,CHF,paid
+A-1006,Alpina Zürich,CH,420.00,CHF,open
+A-1007,Bergblick Reisen,AT,95.00,EUR,paid
+A-1008,Westcoast Supply,US,3200.00,USD,paid
+A-1009,Westcoast Supply,US,1150.00,USD,paid
+A-1010,Westcoast Supply,US,640.00,USD,cancelled
+A-1011,Donau Kontor,AT,2890.00,EUR,paid
+A-1012,Donau Kontor,AT,1120.00,EUR,open
+A-1013,Bergblick Reisen,AT,180.00,EUR,cancelled
+A-1014,Nordwind Logistik,DE,1490.00,EUR,paid
+A-1015,Alpina Zürich,CH,2050.00,CHF,paid
+A-1016,Seehof Handel,AT,760.00,EUR,paid
+A-1017,Seehof Handel,AT,55.00,EUR,paid
+A-1018,Westcoast Supply,US,980.00,USD,open
+A-1019,Donau Kontor,AT,430.00,EUR,paid
+A-1020,Handelshaus Gruber,AT,1610.00,EUR,paid

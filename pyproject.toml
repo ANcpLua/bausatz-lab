@@ -1,0 +1,47 @@
+[project]
+name = "bausatz"
+version = "0.1.0"
+description = "A LEGO-shaped teaching kit for types, composition and configuration-as-data, built on Microsoft AutoGen's real Component machinery"
+readme = "README.md"
+authors = [{ name = "ancplua", email = "alex_nachtmann@yahoo.com" }]
+requires-python = ">=3.13"
+dependencies = ["pydantic>=2.13.4"]
+
+[project.scripts]
+bausatz = "bausatz.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=8.4.2", "pyright>=1.1.407"]
+
+# --------------------------------------------------------------------------
+# This block is the point of lab 01. Python ships no compiler that checks
+# types, so people conclude Python has no type checking. It has excellent type
+# checking; it is simply opt-in, and this is where you opt in.
+#
+#   uv run pyright
+# --------------------------------------------------------------------------
+[tool.pyright]
+include = ["src", "tests", "labs"]
+exclude = [
+  "src/bausatz/_vendor", # someone else's code; we read it, we do not police it
+  # Lab 00 is the "before" picture, and it is excluded ON PURPOSE. Strict mode
+  # has seven complaints about forty lines of perfectly ordinary working code.
+  # That contrast is the lesson, so lab 00 asks students to run the checker on
+  # it by hand rather than having the result pre-baked into every other run.
+  "labs/lab00_the_script_that_works.py",
+  "**/__pycache__",
+]
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+# labs/ contains deliberate mistakes; each one is silenced at the exact line
+# with a `# type: ignore[...]` comment naming the rule it breaks.
+enableTypeIgnoreComments = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]   # a warning nobody reads is a bug nobody fixes
